@@ -146,7 +146,17 @@ const CONFIG = {
   cuadernos: {
     "87b8t": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 01
     "sxwza": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 02
-    "b8wvs": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 03
+    "b8wvs": {
+      linea: "botones-poliester",
+      asesor: "Georman Ávila",
+      whatsapp: "593979511138",
+      telefono: "593979511138",
+      proximamente: false,
+      extraEnlaces: [
+        { icono: "catalogo",  titulo: "Ver catálogo completo", detalle: "Modelos, colores y medidas", url: "catalogo.html" },
+        { icono: "instagram", titulo: "Instagram", detalle: "@aleso_sc", url: "https://www.instagram.com/aleso_sc/" }
+      ]
+    },   // Cuaderno 03 (EJEMPLO para presentación)
     "44gfv": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 04
     "yyqwe": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 05
     "5cht4": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 06
@@ -225,7 +235,8 @@ const CONFIG = {
   document.getElementById("subtitulo").textContent = linea.subtitulo || "";
 
   // Aviso
-  if (linea.proximamente) {
+  var prox = (cuaderno.proximamente !== undefined) ? cuaderno.proximamente : linea.proximamente;
+  if (prox) {
     var aviso = el("div", "aviso");
     aviso.appendChild(el("strong", "", linea.tituloAviso || ""));
     aviso.appendChild(document.createTextNode(linea.mensajeAviso || ""));
@@ -234,8 +245,10 @@ const CONFIG = {
 
   // Armar la lista de botones: catálogo, contacto del cliente, resto de la línea, extras, comunes
   var enlacesLinea = linea.enlaces || [];
-  var catalogo = enlacesLinea.filter(function (e) { return e.icono === "catalogo"; });
+  var extra = cuaderno.extraEnlaces || [];
+  var catalogo = enlacesLinea.concat(extra).filter(function (e) { return e.icono === "catalogo"; });
   var restoLinea = enlacesLinea.filter(function (e) { return e.icono !== "catalogo"; });
+  var extraResto = extra.filter(function (e) { return e.icono !== "catalogo"; });
 
   var contacto = [];
   var wa = digitos(cuaderno.whatsapp);
@@ -255,13 +268,13 @@ const CONFIG = {
     });
   }
 
-  var items = [].concat(catalogo, contacto, restoLinea, cuaderno.extraEnlaces || [], CONFIG.comunes || []);
+  var items = [].concat(catalogo, contacto, restoLinea, extraResto, CONFIG.comunes || []);
   var lista = document.getElementById("lista");
   items.forEach(function (it) {
     if (!limpio(it.url)) return;
     var a = el("a", "enlace");
     a.href = it.url;
-    if (it.url.indexOf("tel:") !== 0) { a.target = "_blank"; a.rel = "noopener"; }
+    if (it.url.indexOf("http") === 0) { a.target = "_blank"; a.rel = "noopener"; }
     var ic = el("span", "icono");
     ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONOS[it.icono] || ICONOS.enlace) + '</svg>';
     var tx = el("span", "texto-enlace");
