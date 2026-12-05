@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botones Polyester | Insu Textil</title>
+<meta name="description" content="Catálogo de botones polyester de Insu Textil: catálogo, contacto y ubicación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fondo: #0f0f0f;
+    --tarjeta: #1b1b1b;
+    --tarjeta-hover: #262626;
+    --borde: #333333;
+    --texto: #f5f5f5;
+    --suave: #bdbdbd;
+    --acento: #d4181f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  .pagina { max-width: 480px; margin: 0 auto; padding: 40px 20px 48px; }
+  header { text-align: center; padding-bottom: 28px; }
+  .marca { display: inline-block; margin-bottom: 28px; }
+  .marca img { max-width: 180px; max-height: 80px; display: block; }
+  .marca span {
+    display: inline-block; background: var(--acento); color: #fff; font-weight: 700;
+    font-size: 24px; letter-spacing: 0.5px; padding: 8px 22px; border-radius: 8px;
+  }
+  h1 {
+    font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500;
+    font-size: 40px; letter-spacing: 8px; text-transform: uppercase;
+    margin: 0 0 8px; line-height: 1.15;
+  }
+  .subtitulo { color: var(--suave); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin: 0; }
+  .aviso {
+    border: 1px solid var(--borde); background: var(--tarjeta); border-radius: 14px;
+    padding: 16px 18px; margin: 0 0 20px; font-size: 15px; text-align: center; color: var(--suave);
+  }
+  .aviso strong { color: var(--texto); display: block; margin-bottom: 2px; }
+  .lista { display: flex; flex-direction: column; gap: 12px; }
+  .enlace {
+    display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--texto);
+    background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px;
+    padding: 16px 18px; min-height: 68px; transition: background 0.15s, border-color 0.15s;
+  }
+  .enlace:hover, .enlace:focus-visible { background: var(--tarjeta-hover); border-color: var(--acento); outline: none; }
+  .icono {
+    flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; background: var(--acento);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .icono svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .texto-enlace { flex: 1; min-width: 0; }
+  .texto-enlace b { display: block; font-size: 16px; }
+  .texto-enlace small { display: block; color: var(--suave); font-size: 13px; }
+  .flecha { color: var(--suave); font-size: 20px; }
+  .info { margin-top: 28px; border-top: 1px solid var(--borde); padding-top: 8px; }
+  .fila { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--borde); font-size: 15px; }
+  .fila dt { flex: 0 0 96px; color: var(--suave); }
+  .fila dd { margin: 0; flex: 1; }
+  .fila-wrap { margin: 0; }
+  footer { text-align: center; color: var(--suave); font-size: 13px; margin-top: 32px; }
+</style>
+</head>
+<body>
+
+<!--
+=====================================================================
+  CÓMO EDITAR ESTA PÁGINA
+  Solo cambia los textos que están entre comillas en el bloque
+  "CONFIGURACIÓN" de abajo. No toques nada fuera de ese bloque.
+  - Un enlace con url vacía ("") NO se muestra en la página.
+  - Para ocultar el aviso de "próximamente": proximamente: false
+  - WhatsApp: número completo con código de país y SIN el +
+    (ejemplo Ecuador: 593991234567)
+=====================================================================
+-->
+
+<main class="pagina">
+  <header>
+    <div class="marca" id="marca"></div>
+    <h1 id="titulo"></h1>
+    <p class="subtitulo" id="subtitulo"></p>
+  </header>
+  <div id="aviso"></div>
+  <nav class="lista" id="lista" aria-label="Enlaces"></nav>
+  <section class="info" id="info" aria-label="Información"></section>
+  <footer id="pie"></footer>
+</main>
+
+<script>
+/* ============================ CONFIGURACIÓN ============================ */
+const CONFIG = {
+  marca: "insu textil",          // texto de la marca si no hay logo
+  logo: "",                      // si subes un logo al mismo lugar, escribe su nombre: "logo.png"
+  titulo: "Botones Polyester",
+  subtitulo: "Catálogo de presentación",
+
+  proximamente: true,            // true = muestra el aviso, false = lo oculta
+  tituloAviso: "Catálogo digital en preparación",
+  mensajeAviso: "Muy pronto encontrarás aquí todos los modelos, colores y medidas.",
+
+  whatsapp: {
+    numero: "",                  // ej: "593991234567"  (vacío = no se muestra)
+    mensaje: "Hola, vengo del catálogo de Botones Polyester y quiero más información."
+  },
+
+  enlaces: [
+    // icono puede ser: catalogo, mapa, web, instagram, enlace
+    { icono: "catalogo",  titulo: "Ver catálogo completo", detalle: "Modelos, colores y medidas",  url: "" },
+    { icono: "mapa",      titulo: "Cómo llegar",           detalle: "Nuestra ubicación en el mapa", url: "" },
+    { icono: "web",       titulo: "Sitio web",             detalle: "",                             url: "" },
+    { icono: "instagram", titulo: "Instagram",             detalle: "",                             url: "" }
+  ],
+
+  info: [
+    { etiqueta: "Horario",   texto: "" },
+    { etiqueta: "Dirección", texto: "" },
+    { etiqueta: "Teléfono",  texto: "" }
+  ],
+
+  pie: "Insu Textil"
+};
+/* ======================== FIN DE LA CONFIGURACIÓN ======================== */
+
+(function () {
+  var ICONOS = {
+    catalogo: '<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h12"/>',
+    whatsapp: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+    mapa: '<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/>',
+    instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.8"/>',
+    enlace: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
+  };
+
+  function el(tag, clase, texto) {
+    var e = document.createElement(tag);
+    if (clase) e.className = clase;
+    if (texto) e.textContent = texto;
+    return e;
+  }
+  function limpio(v) { return (v || "").trim(); }
+
+  // Marca
+  var marca = document.getElementById("marca");
+  if (limpio(CONFIG.logo)) {
+    var img = document.createElement("img");
+    img.src = CONFIG.logo; img.alt = CONFIG.marca;
+    marca.appendChild(img);
+  } else {
+    marca.appendChild(el("span", "", CONFIG.marca));
+  }
+  document.getElementById("titulo").textContent = CONFIG.titulo;
+  document.getElementById("subtitulo").textContent = CONFIG.subtitulo;
+
+  // Aviso
+  if (CONFIG.proximamente) {
+    var aviso = el("div", "aviso");
+    aviso.appendChild(el("strong", "", CONFIG.tituloAviso));
+    aviso.appendChild(document.createTextNode(CONFIG.mensajeAviso));
+    document.getElementById("aviso").appendChild(aviso);
+  }
+
+  // Enlaces (WhatsApp se inserta después del primero)
+  var items = CONFIG.enlaces.slice();
+  var num = limpio(CONFIG.whatsapp && CONFIG.whatsapp.numero).replace(/[^0-9]/g, "");
+  if (num) {
+    var url = "https://wa.me/" + num + "?text=" + encodeURIComponent(CONFIG.whatsapp.mensaje || "");
+    items.splice(Math.min(1, items.length), 0, {
+      icono: "whatsapp", titulo: "Escríbenos por WhatsApp", detalle: "Pregunta por precios y pedidos", url: url
+    });
+  }
+  var lista = document.getElementById("lista");
+  items.forEach(function (it) {
+    if (!limpio(it.url)) return;
+    var a = el("a", "enlace");
+    a.href = it.url; a.target = "_blank"; a.rel = "noopener";
+    var ic = el("span", "icono");
+    ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONOS[it.icono] || ICONOS.enlace) + '</svg>';
+    var tx = el("span", "texto-enlace");
+    tx.appendChild(el("b", "", it.titulo));
+    if (limpio(it.detalle)) tx.appendChild(el("small", "", it.detalle));
+    a.appendChild(ic); a.appendChild(tx); a.appendChild(el("span", "flecha", "›"));
+    lista.appendChild(a);
+  });
+
+  // Información
+  var filas = CONFIG.info.filter(function (f) { return limpio(f.texto); });
+  var info = document.getElementById("info");
+  if (filas.length) {
+    var dl = el("dl", "fila-wrap");
+    filas.forEach(function (f) {
+      var fila = el("div", "fila");
+      fila.appendChild(el("dt", "", f.etiqueta));
+      fila.appendChild(el("dd", "", f.texto));
+      dl.appendChild(fila);
+    });
+    info.appendChild(dl);
+  } else {
+    info.style.display = "none";
+  }
+
+  document.getElementById("pie").textContent = CONFIG.pie;
+})();
+</script>
+</body>
+</html>
