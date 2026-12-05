@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Catálogo | Insu Textil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fondo: #0f0f0f;
+    --tarjeta: #1b1b1b;
+    --tarjeta-hover: #262626;
+    --borde: #333333;
+    --texto: #f5f5f5;
+    --suave: #bdbdbd;
+    --acento: #d4181f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  .pagina { max-width: 480px; margin: 0 auto; padding: 40px 20px 48px; }
+  header { text-align: center; padding-bottom: 28px; }
+  .marca { display: inline-block; margin-bottom: 28px; }
+  .marca img { max-width: 180px; max-height: 80px; display: block; }
+  .marca span {
+    display: inline-block; background: var(--acento); color: #fff; font-weight: 700;
+    font-size: 24px; letter-spacing: 0.5px; padding: 8px 22px; border-radius: 8px;
+  }
+  h1 {
+    font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500;
+    font-size: 40px; letter-spacing: 8px; text-transform: uppercase;
+    margin: 0 0 8px; line-height: 1.15;
+  }
+  .subtitulo { color: var(--suave); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin: 0; }
+  .aviso {
+    border: 1px solid var(--borde); background: var(--tarjeta); border-radius: 14px;
+    padding: 16px 18px; margin: 0 0 20px; font-size: 15px; text-align: center; color: var(--suave);
+  }
+  .aviso strong { color: var(--texto); display: block; margin-bottom: 2px; }
+  .lista { display: flex; flex-direction: column; gap: 12px; }
+  .enlace {
+    display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--texto);
+    background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px;
+    padding: 16px 18px; min-height: 68px; transition: background 0.15s, border-color 0.15s;
+  }
+  .enlace:hover, .enlace:focus-visible { background: var(--tarjeta-hover); border-color: var(--acento); outline: none; }
+  .icono {
+    flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; background: var(--acento);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .icono svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .texto-enlace { flex: 1; min-width: 0; }
+  .texto-enlace b { display: block; font-size: 16px; }
+  .texto-enlace small { display: block; color: var(--suave); font-size: 13px; }
+  .flecha { color: var(--suave); font-size: 20px; }
+  .info { margin-top: 28px; border-top: 1px solid var(--borde); padding-top: 8px; }
+  .fila { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--borde); font-size: 15px; }
+  .fila dt { flex: 0 0 96px; color: var(--suave); }
+  .fila dd { margin: 0; flex: 1; }
+  .fila-wrap { margin: 0; }
+  footer { text-align: center; color: var(--suave); font-size: 13px; margin-top: 32px; }
+
+  .volver { display: block; text-align: center; margin-top: 24px; color: var(--suave); font-size: 15px; }
+  .volver a { color: var(--texto); }
+</style>
+</head>
+<body>
+<main class="pagina">
+  <header>
+    <div class="marca"><span>insu textil</span></div>
+    <h1>Botones Polyester</h1>
+    <p class="subtitulo">Catálogo de presentación</p>
+  </header>
+  <div class="aviso">
+    <strong>Catálogo digital en preparación</strong>
+    Muy pronto encontrarás aquí todos los modelos, colores y medidas.
+  </div>
+  <p class="volver"><a href="javascript:history.back()">‹ Volver</a></p>
+  <footer>Insu Textil</footer>
+</main>
+</body>
+</html>
