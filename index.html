@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Botones Polyester | Insu Textil</title>
-<meta name="description" content="Catálogo de botones polyester de Insu Textil: catálogo, contacto y ubicación.">
+<meta name="robots" content="noindex">
+<title>Insu Textil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -74,13 +74,22 @@
 
 <!--
 =====================================================================
-  CÓMO EDITAR ESTA PÁGINA
-  Solo cambia los textos que están entre comillas en el bloque
-  "CONFIGURACIÓN" de abajo. No toques nada fuera de ese bloque.
-  - Un enlace con url vacía ("") NO se muestra en la página.
-  - Para ocultar el aviso de "próximamente": proximamente: false
-  - WhatsApp: número completo con código de país y SIN el +
-    (ejemplo Ecuador: 593991234567)
+  CÓMO EDITAR ESTA PÁGINA  (solo toca lo que está entre comillas)
+
+  Todo se edita en el bloque "CONFIGURACIÓN" de abajo, en 3 partes:
+
+  1) comunes   -> botones que salen en TODOS los cuadernos (web, redes).
+  2) lineas    -> la información de cada tipo de cuaderno
+                  (botones poliester, cintas, etc.).
+  3) cuadernos -> UNA línea por cada cuaderno impreso. Cada cuaderno
+                  tiene su código (el del QR), a qué línea pertenece y
+                  los datos de SU cliente: asesor, whatsapp y teléfono.
+
+  - Un botón con url vacía ("") NO se muestra.
+  - WhatsApp y teléfono: con código de país y SIN el +
+    (Ecuador: 593991234567).
+  - NUNCA cambies el código de un cuaderno (las letras entre comillas
+    al inicio de cada línea): ese es el que está impreso en el QR.
 =====================================================================
 -->
 
@@ -100,34 +109,79 @@
 /* ============================ CONFIGURACIÓN ============================ */
 const CONFIG = {
   marca: "insu textil",          // texto de la marca si no hay logo
-  logo: "",                      // si subes un logo al mismo lugar, escribe su nombre: "logo.png"
-  titulo: "Botones Polyester",
-  subtitulo: "Catálogo de presentación",
+  logo: "",                      // si subes un logo al mismo lugar: "logo.png"
+  pie: "Insu Textil",
 
-  proximamente: true,            // true = muestra el aviso, false = lo oculta
-  tituloAviso: "Catálogo digital en preparación",
-  mensajeAviso: "Muy pronto encontrarás aquí todos los modelos, colores y medidas.",
+  /* 1) BOTONES EN TODOS LOS CUADERNOS (icono: catalogo, mapa, web, instagram, enlace) */
+  comunes: [
+    { icono: "web",       titulo: "Sitio web", detalle: "", url: "" },
+    { icono: "instagram", titulo: "Instagram", detalle: "", url: "" }
+  ],
 
-  whatsapp: {
-    numero: "",                  // ej: "593991234567"  (vacío = no se muestra)
-    mensaje: "Hola, vengo del catálogo de Botones Polyester y quiero más información."
+  /* 2) LÍNEAS DE PRODUCTO */
+  lineas: {
+    "botones-poliester": {
+      titulo: "Botones Polyester",
+      subtitulo: "Catálogo de presentación",
+      proximamente: true,        // true = muestra el aviso, false = lo oculta
+      tituloAviso: "Catálogo digital en preparación",
+      mensajeAviso: "Muy pronto encontrarás aquí todos los modelos, colores y medidas.",
+      mensajeWhatsapp: "Hola, vengo del catálogo de Botones Polyester y quiero más información.",
+      enlaces: [
+        { icono: "catalogo", titulo: "Ver catálogo completo", detalle: "Modelos, colores y medidas",  url: "" },
+        { icono: "mapa",     titulo: "Cómo llegar",           detalle: "Nuestra ubicación en el mapa", url: "" }
+      ],
+      info: [
+        { etiqueta: "Horario",   texto: "" },
+        { etiqueta: "Dirección", texto: "" }
+      ]
+    }
+
+    /* PARA AGREGAR OTRA LÍNEA (por ejemplo cintas): copia el bloque de arriba
+       completo, ponle una coma al final del anterior y cambia el nombre:
+       "cintas": { titulo: "Cintas", subtitulo: "...", ... }                   */
   },
 
-  enlaces: [
-    // icono puede ser: catalogo, mapa, web, instagram, enlace
-    { icono: "catalogo",  titulo: "Ver catálogo completo", detalle: "Modelos, colores y medidas",  url: "" },
-    { icono: "mapa",      titulo: "Cómo llegar",           detalle: "Nuestra ubicación en el mapa", url: "" },
-    { icono: "web",       titulo: "Sitio web",             detalle: "",                             url: "" },
-    { icono: "instagram", titulo: "Instagram",             detalle: "",                             url: "" }
-  ],
+  /* 3) CUADERNOS (uno por cada QR impreso) */
+  cuadernos: {
+    "87b8t": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 01
+    "sxwza": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 02
+    "b8wvs": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 03
+    "44gfv": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 04
+    "yyqwe": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 05
+    "5cht4": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 06
+    "jpmyh": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 07
+    "qjk9y": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 08
+    "cy6e5": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 09
+    "bx97a": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 10
+    "zsjvr": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 11
+    "ew5cy": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 12
+    "f44zs": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 13
+    "mgzt5": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 14
+    "kbjw8": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 15
+    "tjkmn": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 16
+    "926yy": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 17
+    "37m3z": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 18
+    "59hjt": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 19
+    "w2zbx": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 20
+    "2x2uf": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 21
+    "x7f85": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 22
+    "8nc7q": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 23
+    "664tp": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 24
+    "yqncs": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 25
+    "s9tv6": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 26
+    "3wdp3": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 27
+    "t589c": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 28
+    "dst94": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 29
+    "smhnv": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 30
+    "zy2jc": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 31
+    "3xc6c": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 32
+    "r4nts": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 33
+    "s7zuj": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 34
+    "arf4e": { linea: "botones-poliester", asesor: "", whatsapp: "", telefono: "" },   // Cuaderno 35
+  },
 
-  info: [
-    { etiqueta: "Horario",   texto: "" },
-    { etiqueta: "Dirección", texto: "" },
-    { etiqueta: "Teléfono",  texto: "" }
-  ],
-
-  pie: "Insu Textil"
+  porDefecto: "botones-poliester"   // lo que se ve si el código no existe o falta
 };
 /* ======================== FIN DE LA CONFIGURACIÓN ======================== */
 
@@ -135,6 +189,7 @@ const CONFIG = {
   var ICONOS = {
     catalogo: '<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h12"/>',
     whatsapp: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+    telefono: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
     mapa: '<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/>',
     instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.8"/>',
@@ -148,8 +203,16 @@ const CONFIG = {
     return e;
   }
   function limpio(v) { return (v || "").trim(); }
+  function digitos(v) { return limpio(v).replace(/[^0-9]/g, ""); }
 
-  // Marca
+  // ¿Qué cuaderno es? (viene en la dirección: ?c=codigo)
+  var codigo = limpio(new URLSearchParams(window.location.search).get("c")).toLowerCase();
+  var cuaderno = CONFIG.cuadernos[codigo] || {};
+  var linea = CONFIG.lineas[cuaderno.linea] || CONFIG.lineas[CONFIG.porDefecto] || {};
+
+  document.title = (linea.titulo || "Catálogo") + " | " + CONFIG.marca;
+
+  // Marca y títulos
   var marca = document.getElementById("marca");
   if (limpio(CONFIG.logo)) {
     var img = document.createElement("img");
@@ -158,31 +221,47 @@ const CONFIG = {
   } else {
     marca.appendChild(el("span", "", CONFIG.marca));
   }
-  document.getElementById("titulo").textContent = CONFIG.titulo;
-  document.getElementById("subtitulo").textContent = CONFIG.subtitulo;
+  document.getElementById("titulo").textContent = linea.titulo || "";
+  document.getElementById("subtitulo").textContent = linea.subtitulo || "";
 
   // Aviso
-  if (CONFIG.proximamente) {
+  if (linea.proximamente) {
     var aviso = el("div", "aviso");
-    aviso.appendChild(el("strong", "", CONFIG.tituloAviso));
-    aviso.appendChild(document.createTextNode(CONFIG.mensajeAviso));
+    aviso.appendChild(el("strong", "", linea.tituloAviso || ""));
+    aviso.appendChild(document.createTextNode(linea.mensajeAviso || ""));
     document.getElementById("aviso").appendChild(aviso);
   }
 
-  // Enlaces (WhatsApp se inserta después del primero)
-  var items = CONFIG.enlaces.slice();
-  var num = limpio(CONFIG.whatsapp && CONFIG.whatsapp.numero).replace(/[^0-9]/g, "");
-  if (num) {
-    var url = "https://wa.me/" + num + "?text=" + encodeURIComponent(CONFIG.whatsapp.mensaje || "");
-    items.splice(Math.min(1, items.length), 0, {
-      icono: "whatsapp", titulo: "Escríbenos por WhatsApp", detalle: "Pregunta por precios y pedidos", url: url
+  // Armar la lista de botones: catálogo, contacto del cliente, resto de la línea, extras, comunes
+  var enlacesLinea = linea.enlaces || [];
+  var catalogo = enlacesLinea.filter(function (e) { return e.icono === "catalogo"; });
+  var restoLinea = enlacesLinea.filter(function (e) { return e.icono !== "catalogo"; });
+
+  var contacto = [];
+  var wa = digitos(cuaderno.whatsapp);
+  if (wa) {
+    var msg = cuaderno.mensaje || linea.mensajeWhatsapp || "";
+    contacto.push({
+      icono: "whatsapp", titulo: "Escríbenos por WhatsApp",
+      detalle: limpio(cuaderno.asesor) ? "Habla con " + cuaderno.asesor : "Pregunta por precios y pedidos",
+      url: "https://wa.me/" + wa + "?text=" + encodeURIComponent(msg)
     });
   }
+  var tel = digitos(cuaderno.telefono);
+  if (tel) {
+    contacto.push({
+      icono: "telefono", titulo: "Llamar ahora",
+      detalle: "+" + tel, url: "tel:+" + tel
+    });
+  }
+
+  var items = [].concat(catalogo, contacto, restoLinea, cuaderno.extraEnlaces || [], CONFIG.comunes || []);
   var lista = document.getElementById("lista");
   items.forEach(function (it) {
     if (!limpio(it.url)) return;
     var a = el("a", "enlace");
-    a.href = it.url; a.target = "_blank"; a.rel = "noopener";
+    a.href = it.url;
+    if (it.url.indexOf("tel:") !== 0) { a.target = "_blank"; a.rel = "noopener"; }
     var ic = el("span", "icono");
     ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONOS[it.icono] || ICONOS.enlace) + '</svg>';
     var tx = el("span", "texto-enlace");
@@ -193,7 +272,9 @@ const CONFIG = {
   });
 
   // Información
-  var filas = CONFIG.info.filter(function (f) { return limpio(f.texto); });
+  var filas = [];
+  if (limpio(cuaderno.asesor)) filas.push({ etiqueta: "Atiende", texto: cuaderno.asesor });
+  filas = filas.concat(linea.info || [], cuaderno.extraInfo || []).filter(function (f) { return limpio(f.texto); });
   var info = document.getElementById("info");
   if (filas.length) {
     var dl = el("dl", "fila-wrap");
